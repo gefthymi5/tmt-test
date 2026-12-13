@@ -1043,22 +1043,27 @@
             dom.syncStatusBox.className = 'mt-4 rounded-2xl p-3.5 text-center text-sm sm:text-base font-bold bg-indigo-50 text-indigo-900 border border-indigo-200';
             dom.syncStatusBox.textContent = '⏳ Αυτόματη καταχώρηση επιδόσεων στο Google Sheet...';
 
-            const payload = {
+            // Αποστολή μέσω URL παραμέτρων (GET) για 100% παράκαμψη περιορισμών CORS / 302 Redirects
+            const queryParams = new URLSearchParams({
                 pid: pid,
-                timeA: window.tmtResults.partA_full.time,
-                errorsA: window.tmtResults.partA_full.errors,
-                timeB: window.tmtResults.partB_full.time,
-                errorsB: window.tmtResults.partB_full.errors
-            };
+                timeA: String(window.tmtResults.partA_full.time),
+                errorsA: String(window.tmtResults.partA_full.errors),
+                timeB: String(window.tmtResults.partB_full.time),
+                errorsB: String(window.tmtResults.partB_full.errors),
+                t: String(Date.now()) // Αποφυγή cache
+            });
+
+            const fullUrl = `${GOOGLE_SCRIPT_CONFIG.webAppUrl}?${queryParams.toString()}`;
 
             try {
-                await fetch(GOOGLE_SCRIPT_CONFIG.webAppUrl, {
-                    method: 'POST',
+                // Διπλή δικλείδα: Image beacon + no-cors fetch
+                const imgPing = new Image();
+                imgPing.src = fullUrl;
+
+                await fetch(fullUrl, {
+                    method: 'GET',
                     mode: 'no-cors',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8'
-                    },
-                    body: JSON.stringify(payload)
+                    cache: 'no-store'
                 });
 
                 window.tmtResults.submittedToForm = true;
@@ -1198,5 +1203,3 @@
     </script>
 </body>
 </html>
-
- 
