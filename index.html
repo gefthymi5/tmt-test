@@ -21,7 +21,6 @@
             -webkit-user-select: none;
         }
 
-        /* Εφέ εμφάνισης για τα παράθυρα σε πρώτο πλάνο (modals) */
         @keyframes modalPopIn {
             0% { opacity: 0; transform: scale(0.95) translateY(8px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -31,7 +30,6 @@
             animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Καμβάς υψηλής ευκρίνειας */
         #tmtCanvas {
             display: block;
             width: 100%;
@@ -42,7 +40,7 @@
 </head>
 <body class="bg-slate-100 text-slate-900 h-screen overflow-hidden flex flex-col">
 
-    <!-- Επικεφαλίδα & Ένδειξη Προόδου 4 Σταδίων (Χωρίς κουμπιά παράκαμψης) -->
+    <!-- Επικεφαλίδα & Ένδειξη Προόδου 4 Σταδίων -->
     <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -94,7 +92,7 @@
                     </div>
 
                     <!-- Κουμπί Προβολής Οδηγιών -->
-                    <button id="btnShowInstructions" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors" title="Προβολή οδηγιών">
+                    <button id="btnShowInstructions" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors cursor-pointer" title="Προβολή οδηγιών">
                         <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
@@ -113,7 +111,7 @@
         </div>
     </header>
 
-    <!-- Κύριος Καμβάς Δοκιμασίας (HTML5 Canvas υψηλής ευκρίνειας με δυναμική αναλογία διαστάσεων) -->
+    <!-- Κύριος Καμβάς Δοκιμασίας -->
     <main id="mainBoardArea" class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-center overflow-hidden min-h-0">
         <div id="canvasContainer" class="bg-white rounded-3xl border-2 border-slate-300 shadow-md relative overflow-hidden">
             <canvas id="tmtCanvas" class="cursor-crosshair"></canvas>
@@ -141,7 +139,6 @@
                 </div>
             </div>
 
-            <!-- Ευδιάκριτο πλαίσιο οδηγιών (18px–21px, υψηλή αντίθεση) -->
             <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 my-5 space-y-4">
                 <p id="modalInstructionsBody" class="text-lg sm:text-[20px] font-medium text-slate-900 leading-relaxed">
                     Ενώστε τους κύκλους με τους αριθμούς κατά αύξουσα σειρά (1 → 2 → 3...) όσο πιο γρήγορα και προσεκτικά μπορείτε.
@@ -183,14 +180,12 @@
                 </div>
             </div>
 
-            <!-- Επεξήγηση λάθους με μεγάλη, ευδιάκριτη γραμματοσειρά -->
             <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-5 my-4">
                 <p id="errorModalExplanation" class="text-lg sm:text-[20px] font-semibold text-rose-950 leading-relaxed">
                     Επεξήγηση λάθους...
                 </p>
             </div>
 
-            <!-- Υπενθύμιση βασικών οδηγιών τρέχοντος τεστ -->
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6">
                 <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
                     Υπενθύμιση Οδηγιών Τρέχοντος Τεστ:
@@ -221,7 +216,6 @@
                 Μέρος Α - Εξάσκηση
             </p>
 
-            <!-- Στατιστικά (Εμφανίζονται μόνο στα στάδια καταγραφής) -->
             <div id="stageCompleteStatsGrid" class="grid grid-cols-2 gap-3 my-6">
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
                     <span class="text-xs font-bold text-slate-500 uppercase">Χρόνος</span>
@@ -235,7 +229,6 @@
                 </div>
             </div>
 
-            <!-- Μήνυμα εξάσκησης (Εμφανίζεται στα στάδια 1 & 3) -->
             <div id="practiceCompleteNote" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 my-5 text-sm sm:text-base text-emerald-900 font-medium">
                 Ολοκληρώσατε την εξάσκηση (<span id="practiceModalCount" class="font-bold">1/3</span>). Μπορείτε να την επαναλάβετε ή να προχωρήσετε στο κύριο τεστ.
             </div>
@@ -252,7 +245,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 4. MODAL ΤΕΛΙΚΗΣ ΟΛΟΚΛΗΡΩΣΗΣ & ΑΥΤΟΜΑΤΗΣ ΑΠΟΣΤΟΛΗΣ ΣΤΟ GOOGLE FORM   -->
+    <!-- 4. MODAL ΤΕΛΙΚΗΣ ΟΛΟΚΛΗΡΩΣΗΣ & ΑΥΤΟΜΑΤΗΣ ΑΠΟΣΤΟΛΗΣ ΣΤΟ APPS SCRIPT    -->
     <!-- ===================================================================== -->
     <div id="finalCompleteModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="modal-card bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-indigo-200 my-auto">
@@ -268,7 +261,7 @@
                 Ευχαριστούμε θερμά για τη συμμετοχή σας. Οι επιδόσεις σας καταγράφηκαν:
             </p>
 
-            <!-- Ένδειξη Κατάστασης Αυτόματης Καταχώρησης στο Google Form -->
+            <!-- Ένδειξη Κατάστασης Αυτόματης Καταχώρησης -->
             <div id="syncStatusBox" class="mt-4 rounded-2xl p-3.5 text-center text-sm sm:text-base font-bold bg-indigo-50 text-indigo-900 border border-indigo-200">
                 ⏳ Καταχώρηση αποτελεσμάτων στο ερωτηματολόγιο...
             </div>
@@ -290,9 +283,6 @@
             </div>
 
             <div class="flex flex-col gap-3">
-                <a id="btnOpenPrefilledForm" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-center text-lg sm:text-xl font-extrabold shadow-lg shadow-indigo-200 transition-all">
-                    Συνέχεια στο Ερωτηματολόγιο →
-                </a>
                 <button id="btnExitApp" type="button" class="w-full py-4 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-lg sm:text-xl font-extrabold shadow-xl transition-all cursor-pointer">
                     Ολοκλήρωση & Αποχώρηση
                 </button>
@@ -301,7 +291,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 5. ΚΛΕΙΔΩΜΕΝΗ ΟΘΟΝΗ ΑΠΟΧΩΡΗΣΗΣ (Μετά το πάτημα αποχώρησης)            -->
+    <!-- 5. ΚΛΕΙΔΩΜΕΝΗ ΟΘΟΝΗ ΑΠΟΧΩΡΗΣΗΣ                                        -->
     <!-- ===================================================================== -->
     <div id="exitScreen" class="hidden fixed inset-0 z-50 bg-slate-100 flex items-center justify-center p-6">
         <div class="bg-white rounded-3xl max-w-lg w-full p-8 sm:p-10 shadow-xl border border-slate-200 text-center">
@@ -331,7 +321,713 @@
         /**
          * ΟΡΙΣΜΟΣ ΤΩΝ 4 ΣΤΑΔΙΩΝ ΤΗΣ ΔΟΚΙΜΑΣΙΑΣ (Ακριβείς συντεταγμένες πρωτοτύπων)
          */
-// ... existing code ... -->
+        const STAGES = [
+            {
+                id: 'partA_practice',
+                stepLabel: 'Βήμα 1 από 4',
+                headerTitle: 'Μέρος Α - Εξάσκηση (1 έως 8)',
+                modalTitle: 'Οδηγίες: Μέρος Α (Εξάσκηση)',
+                modalBody: 'Σε αυτή τη σελίδα υπάρχουν κύκλοι με αριθμούς από το 1 έως το 8. Ξεκινήστε από τον κύκλο 1 (ΑΡΧΗ) και ενώστε τους αριθμούς κατά αύξουσα σειρά μέχρι το 8 (ΤΕΛΟΣ).',
+                sequenceHint: 'Ακολουθία: 1 (ΑΡΧΗ) → 2 → 3 → 4 → 5 → 6 → 7 → 8 (ΤΕΛΟΣ)',
+                reminder: 'Ενώστε τους αριθμούς κατά αύξουσα σειρά: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8.',
+                type: 'A',
+                isPractice: true,
+                maxPracticeAttempts: 3,
+                radiusRatio: 0.044,
+                nodes: [
+                    { label: '1', x: 0.54, y: 0.58, tag: 'ΑΡΧΗ' },
+                    { label: '2', x: 0.68, y: 0.34 },
+                    { label: '3', x: 0.80, y: 0.64 },
+                    { label: '4', x: 0.56, y: 0.72 },
+                    { label: '5', x: 0.44, y: 0.84 },
+                    { label: '6', x: 0.22, y: 0.68 },
+                    { label: '7', x: 0.28, y: 0.44 },
+                    { label: '8', x: 0.50, y: 0.36, tag: 'ΤΕΛΟΣ' }
+                ]
+            },
+            {
+                id: 'partA_full',
+                stepLabel: 'Βήμα 2 από 4',
+                headerTitle: 'Μέρος Α - Κύρια Δοκιμασία (1 έως 25)',
+                modalTitle: 'Οδηγίες: Μέρος Α (Κύρια Δοκιμασία)',
+                modalBody: 'Τώρα θα κάνετε την κύρια δοκιμασία του Μέρους Α. Υπάρχουν κύκλοι με αριθμούς από το 1 έως το 25. Ενώστε τους κατά αύξουσα σειρά όσο πιο γρήγορα και προσεκτικά μπορείτε.',
+                sequenceHint: 'Ακολουθία: 1 (ΑΡΧΗ) → 2 → 3 → 4 → ... → 25 (ΤΕΛΟΣ)',
+                reminder: 'Ενώστε τους αριθμούς κατά αύξουσα σειρά από το 1 έως το 25 (1 → 2 → 3 → ... → 25).',
+                type: 'A',
+                isPractice: false,
+                radiusRatio: 0.033,
+                nodes: [
+                    { label: '1',  x: 0.66, y: 0.58, tag: 'ΑΡΧΗ' },
+                    { label: '2',  x: 0.46, y: 0.69 },
+                    { label: '3',  x: 0.72, y: 0.73 },
+                    { label: '4',  x: 0.74, y: 0.40 },
+                    { label: '5',  x: 0.52, y: 0.43 },
+                    { label: '6',  x: 0.63, y: 0.49 },
+                    { label: '7',  x: 0.44, y: 0.54 },
+                    { label: '8',  x: 0.26, y: 0.62 },
+                    { label: '9',  x: 0.30, y: 0.75 },
+                    { label: '10', x: 0.42, y: 0.62 },
+                    { label: '11', x: 0.56, y: 0.84 },
+                    { label: '12', x: 0.16, y: 0.88 },
+                    { label: '13', x: 0.25, y: 0.46 },
+                    { label: '14', x: 0.15, y: 0.57 },
+                    { label: '15', x: 0.14, y: 0.16 },
+                    { label: '16', x: 0.28, y: 0.30 },
+                    { label: '17', x: 0.50, y: 0.14 },
+                    { label: '18', x: 0.47, y: 0.31 },
+                    { label: '19', x: 0.76, y: 0.24 },
+                    { label: '20', x: 0.59, y: 0.24 },
+                    { label: '21', x: 0.86, y: 0.14 },
+                    { label: '22', x: 0.87, y: 0.52 },
+                    { label: '23', x: 0.88, y: 0.89 },
+                    { label: '24', x: 0.79, y: 0.64 },
+                    { label: '25', x: 0.73, y: 0.87, tag: 'ΤΕΛΟΣ' }
+                ]
+            },
+            {
+                id: 'partB_practice',
+                stepLabel: 'Βήμα 3 από 4',
+                headerTitle: 'Μέρος Β - Εξάσκηση (1 - Α - 2 - Β ...)',
+                modalTitle: 'Οδηγίες: Μέρος Β (Εξάσκηση)',
+                modalBody: 'Σε αυτή τη σελίδα υπάρχουν κύκλοι με αριθμούς και ελληνικά γράμματα. Ξεκινήστε από το 1 (ΑΡΧΗ) και εναλλάξτε αριθμούς και γράμματα με αύξουσα/αλφαβητική σειρά.',
+                sequenceHint: 'Ακολουθία: 1 (ΑΡΧΗ) → Α → 2 → Β → 3 → Γ → 4 → Δ (ΤΕΛΟΣ)',
+                reminder: 'Εναλλάξτε αριθμούς και γράμματα: 1 → Α → 2 → Β → 3 → Γ → 4 → Δ.',
+                type: 'B',
+                isPractice: true,
+                maxPracticeAttempts: 3,
+                radiusRatio: 0.044,
+                nodes: [
+                    { label: '1', x: 0.52, y: 0.56, tag: 'ΑΡΧΗ' },
+                    { label: 'Α', x: 0.68, y: 0.34 },
+                    { label: '2', x: 0.80, y: 0.64 },
+                    { label: 'Β', x: 0.54, y: 0.72 },
+                    { label: '3', x: 0.42, y: 0.84 },
+                    { label: 'Γ', x: 0.22, y: 0.68 },
+                    { label: '4', x: 0.28, y: 0.44 },
+                    { label: 'Δ', x: 0.50, y: 0.36, tag: 'ΤΕΛΟΣ' }
+                ]
+            },
+            {
+                id: 'partB_full',
+                stepLabel: 'Βήμα 4 από 4',
+                headerTitle: 'Μέρος Β - Κύρια Δοκιμασία (1 έως 13 & Α έως Μ)',
+                modalTitle: 'Οδηγίες: Μέρος Β (Κύρια Δοκιμασία)',
+                modalBody: 'Τώρα θα κάνετε την κύρια δοκιμασία του Μέρους Β. Ενώστε εναλλάξ τους αριθμούς (1–13) και τα γράμματα (Α–Μ) όσο πιο γρήγορα και προσεκτικά μπορείτε.',
+                sequenceHint: 'Ακολουθία: 1 (ΑΡΧΗ) → Α → 2 → Β → 3 → Γ → ... → Μ → 13 (ΤΕΛΟΣ)',
+                reminder: 'Εναλλάξτε αριθμούς και γράμματα: 1 → Α → 2 → Β → 3 → Γ → ... → Μ → 13.',
+                type: 'B',
+                isPractice: false,
+                radiusRatio: 0.033,
+                nodes: [
+                    { label: '1',  x: 0.50, y: 0.52, tag: 'ΑΡΧΗ' },
+                    { label: 'Α',  x: 0.67, y: 0.68 },
+                    { label: '2',  x: 0.35, y: 0.66 },
+                    { label: 'Β',  x: 0.44, y: 0.31 },
+                    { label: '3',  x: 0.54, y: 0.39 },
+                    { label: 'Γ',  x: 0.66, y: 0.50 },
+                    { label: '4',  x: 0.62, y: 0.25 },
+                    { label: 'Δ',  x: 0.78, y: 0.23 },
+                    { label: '5',  x: 0.78, y: 0.47 },
+                    { label: 'Ε',  x: 0.78, y: 0.77 },
+                    { label: '6',  x: 0.54, y: 0.65 },
+                    { label: 'Ζ',  x: 0.42, y: 0.78 },
+                    { label: '7',  x: 0.31, y: 0.50 },
+                    { label: 'Η',  x: 0.21, y: 0.71 },
+                    { label: '8',  x: 0.17, y: 0.23 },
+                    { label: 'Θ',  x: 0.28, y: 0.35 },
+                    { label: '9',  x: 0.34, y: 0.16 },
+                    { label: 'Ι',  x: 0.55, y: 0.16 },
+                    { label: '10', x: 0.87, y: 0.14 },
+                    { label: 'Κ',  x: 0.87, y: 0.63 },
+                    { label: '11', x: 0.87, y: 0.90 },
+                    { label: 'Λ',  x: 0.15, y: 0.89 },
+                    { label: '12', x: 0.14, y: 0.56 },
+                    { label: 'Μ',  x: 0.24, y: 0.82 },
+                    { label: '13', x: 0.15, y: 0.13, tag: 'ΤΕΛΟΣ' }
+                ]
+            }
+        ];
+
+        // Καθολικό αντικείμενο καταγραφής αποτελεσμάτων
+        window.tmtResults = {
+            participantId: '',
+            submittedToForm: false,
+            partA_practice: { time: 0, errors: 0, attempts: 0 },
+            partA_full:     { time: 0, errors: 0 },
+            partB_practice: { time: 0, errors: 0, attempts: 0 },
+            partB_full:     { time: 0, errors: 0 }
+        };
+
+        // Εσωτερική κατάσταση της εφαρμογής
+        const state = {
+            currentStageIdx: 0,
+            practiceAttemptsUsed: 1,
+            nextTargetIndex: 0,
+            isStarted: false,
+            isCompleted: false,
+            isBlockedByModal: true,
+            startTimeMs: 0,
+            elapsedSeconds: 0,
+            timerInterval: null,
+            errors: 0,
+            isDragging: false,
+            pointerPos: null,
+            lastWrongNodeIdx: -1,
+            wrongFlashTimeout: null,
+            canvasWidth: 800,
+            canvasHeight: 600,
+            nodeRadius: 24
+        };
+
+        // Αναφορές DOM
+        const dom = {
+            canvas: document.getElementById('tmtCanvas'),
+            canvasContainer: document.getElementById('canvasContainer'),
+            mainBoardArea: document.getElementById('mainBoardArea'),
+            stepBadge: document.getElementById('stepBadge'),
+            statusIndicator: document.getElementById('statusIndicator'),
+            participantBadge: document.getElementById('participantBadge'),
+            participantIdText: document.getElementById('participantIdText'),
+            stageTitleHeader: document.getElementById('stageTitleHeader'),
+            timerBox: document.getElementById('timerBox'),
+            timerDisplay: document.getElementById('timerDisplay'),
+            errorBox: document.getElementById('errorBox'),
+            errorCountDisplay: document.getElementById('errorCountDisplay'),
+            practiceBadge: document.getElementById('practiceBadge'),
+            practiceAttemptText: document.getElementById('practiceAttemptText'),
+            btnShowInstructions: document.getElementById('btnShowInstructions'),
+            // Modal Οδηγιών
+            instructionsModal: document.getElementById('instructionsModal'),
+            modalStepLabel: document.getElementById('modalStepLabel'),
+            modalInstructionsTitle: document.getElementById('modalInstructionsTitle'),
+            modalInstructionsBody: document.getElementById('modalInstructionsBody'),
+            modalSequenceHint: document.getElementById('modalSequenceHint'),
+            btnStartStage: document.getElementById('btnStartStage'),
+            // Modal Λάθους
+            errorModal: document.getElementById('errorModal'),
+            errorModalTitle: document.getElementById('errorModalTitle'),
+            errorTimerStatusBadge: document.getElementById('errorTimerStatusBadge'),
+            errorModalExplanation: document.getElementById('errorModalExplanation'),
+            errorModalReminder: document.getElementById('errorModalReminder'),
+            btnResumeAfterError: document.getElementById('btnResumeAfterError'),
+            // Modal Ενδιάμεσης Ολοκλήρωσης
+            stageCompleteModal: document.getElementById('stageCompleteModal'),
+            stageCompleteHeading: document.getElementById('stageCompleteHeading'),
+            stageCompleteSubtitle: document.getElementById('stageCompleteSubtitle'),
+            stageCompleteStatsGrid: document.getElementById('stageCompleteStatsGrid'),
+            stageCompleteTime: document.getElementById('stageCompleteTime'),
+            stageCompleteErrors: document.getElementById('stageCompleteErrors'),
+            practiceCompleteNote: document.getElementById('practiceCompleteNote'),
+            practiceModalCount: document.getElementById('practiceModalCount'),
+            btnRepeatPractice: document.getElementById('btnRepeatPractice'),
+            btnNextStage: document.getElementById('btnNextStage'),
+            // Modal Τελικής Ολοκλήρωσης
+            finalCompleteModal: document.getElementById('finalCompleteModal'),
+            syncStatusBox: document.getElementById('syncStatusBox'),
+            finalSummaryTable: document.getElementById('finalSummaryTable'),
+            btnExitApp: document.getElementById('btnExitApp'),
+            exitScreen: document.getElementById('exitScreen')
+        };
+
+        const ctx = dom.canvas.getContext('2d');
+
+        /**
+         * ΗΧΗΤΙΚΑ ΕΦΕ ΜΕ TONE.JS
+         */
+        let synth = null;
+        function playFeedbackSound(type) {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (!synth) {
+                    synth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.1 }
+                    }).toDestination();
+                    synth.volume.value = -12;
+                }
+                const now = Tone.now();
+                if (type === 'step') {
+                    synth.triggerAttackRelease('C5', '32n', now);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease('F3', '16n', now);
+                } else if (type === 'complete') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.09);
+                    synth.triggerAttackRelease('G5', '8n', now + 0.18);
+                }
+            } catch (e) {
+                // Αγνόηση αν ο browser μπλοκάρει τον ήχο
+            }
+        }
+
+        /**
+         * ΠΡΟΣΑΡΜΟΓΗ ΔΙΑΣΤΑΣΕΩΝ ΚΑΜΒΑ (Αναλογία 4:3 υψηλής ευκρίνειας)
+         */
+        function resizeCanvas() {
+            const areaRect = dom.mainBoardArea.getBoundingClientRect();
+            const availW = Math.max(280, areaRect.width - 24);
+            const availH = Math.max(220, areaRect.height - 20);
+
+            const targetRatio = 4 / 3;
+            let boxW = availW;
+            let boxH = boxW / targetRatio;
+
+            if (boxH > availH) {
+                boxH = availH;
+                boxW = boxH * targetRatio;
+            }
+
+            dom.canvasContainer.style.width = `${Math.floor(boxW)}px`;
+            dom.canvasContainer.style.height = `${Math.floor(boxH)}px`;
+
+            const dpr = window.devicePixelRatio || 1;
+            dom.canvas.width = Math.floor(boxW * dpr);
+            dom.canvas.height = Math.floor(boxH * dpr);
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            state.canvasWidth = boxW;
+            state.canvasHeight = boxH;
+
+            const currentStage = STAGES[state.currentStageIdx];
+            const minDim = Math.min(boxW, boxH);
+            state.nodeRadius = Math.max(17, Math.round(minDim * currentStage.radiusRatio));
+
+            drawBoard();
+        }
+
+        /**
+         * ΦΟΡΤΩΣΗ ΣΤΑΔΙΟΥ
+         */
+        function loadStage(index, showModal = true) {
+            stopTimer();
+            state.currentStageIdx = index;
+            state.nextTargetIndex = 0;
+            state.isStarted = false;
+            state.isCompleted = false;
+            state.elapsedSeconds = 0;
+            state.errors = 0;
+            state.isDragging = false;
+            state.pointerPos = null;
+            state.lastWrongNodeIdx = -1;
+
+            const stage = STAGES[index];
+
+            // Ενημέρωση επικεφαλίδας
+            dom.stepBadge.textContent = stage.stepLabel;
+            dom.stageTitleHeader.textContent = stage.headerTitle;
+            dom.timerDisplay.textContent = '0.0';
+            dom.errorCountDisplay.textContent = '0';
+
+            if (stage.isPractice) {
+                dom.timerBox.classList.add('hidden');
+                dom.errorBox.classList.add('hidden');
+                dom.practiceBadge.classList.remove('hidden');
+                dom.practiceBadge.classList.add('flex');
+                dom.practiceAttemptText.textContent = `Προσπάθεια ${state.practiceAttemptsUsed} από ${stage.maxPracticeAttempts}`;
+            } else {
+                dom.practiceBadge.classList.add('hidden');
+                dom.practiceBadge.classList.remove('flex');
+                dom.timerBox.classList.remove('hidden');
+                dom.errorBox.classList.remove('hidden');
+            }
+
+            // Ενημέρωση μπάρας προόδου
+            for (let i = 0; i < 4; i++) {
+                const bar = document.getElementById(`prog-bar-${i}`);
+                if (i < index) {
+                    bar.className = 'h-1.5 rounded-full bg-emerald-500 transition-all';
+                } else if (i === index) {
+                    bar.className = 'h-1.5 rounded-full bg-indigo-600 transition-all';
+                } else {
+                    bar.className = 'h-1.5 rounded-full bg-slate-200 transition-all';
+                }
+            }
+
+            setStatusBadge('waiting');
+            resizeCanvas();
+
+            if (showModal) {
+                openInstructionsModal();
+            } else {
+                state.isBlockedByModal = false;
+            }
+        }
+
+        function setStatusBadge(mode) {
+            if (mode === 'waiting') {
+                dom.statusIndicator.textContent = 'Πατήστε τον κύκλο 1 (ΑΡΧΗ)';
+                dom.statusIndicator.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+            } else if (mode === 'running') {
+                dom.statusIndicator.textContent = 'Σε εξέλιξη...';
+                dom.statusIndicator.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+            } else if (mode === 'done') {
+                dom.statusIndicator.textContent = 'Ολοκληρώθηκε';
+                dom.statusIndicator.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800';
+            }
+        }
+
+        function openInstructionsModal() {
+            const stage = STAGES[state.currentStageIdx];
+            dom.modalStepLabel.textContent = stage.stepLabel;
+            dom.modalInstructionsTitle.textContent = stage.modalTitle;
+            dom.modalInstructionsBody.textContent = stage.modalBody;
+            dom.modalSequenceHint.textContent = stage.sequenceHint;
+
+            state.isBlockedByModal = true;
+            dom.instructionsModal.classList.remove('hidden');
+        }
+
+        function closeInstructionsModal() {
+            dom.instructionsModal.classList.add('hidden');
+            state.isBlockedByModal = false;
+            drawBoard();
+        }
+
+        /**
+         * ΧΡΟΝΟΜΕΤΡΗΣΗ
+         */
+        function startTimer() {
+            if (state.isStarted) return;
+            state.isStarted = true;
+            state.startTimeMs = performance.now();
+            setStatusBadge('running');
+
+            state.timerInterval = setInterval(() => {
+                const now = performance.now();
+                state.elapsedSeconds = (now - state.startTimeMs) / 1000;
+                dom.timerDisplay.textContent = state.elapsedSeconds.toFixed(1);
+            }, 50);
+        }
+
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+            if (state.isStarted && !state.isCompleted) {
+                state.elapsedSeconds = (performance.now() - state.startTimeMs) / 1000;
+                dom.timerDisplay.textContent = state.elapsedSeconds.toFixed(1);
+            }
+        }
+
+        /**
+         * ΣΧΕΔΙΑΣΗ ΚΑΜΒΑ
+         */
+        function getNodeCanvasCoords(node) {
+            return {
+                cx: node.x * state.canvasWidth,
+                cy: node.y * state.canvasHeight
+            };
+        }
+
+        function drawBoard() {
+            const w = state.canvasWidth;
+            const h = state.canvasHeight;
+            const r = state.nodeRadius;
+            const stage = STAGES[state.currentStageIdx];
+            const nodes = stage.nodes;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Σχεδίαση γραμμών σύνδεσης ολοκληρωμένων κύκλων
+            if (state.nextTargetIndex > 1) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.strokeStyle = '#4f46e5';
+                ctx.lineWidth = Math.max(3, r * 0.16);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                for (let i = 0; i < state.nextTargetIndex; i++) {
+                    const { cx, cy } = getNodeCanvasCoords(nodes[i]);
+                    if (i === 0) ctx.moveTo(cx, cy);
+                    else ctx.lineTo(cx, cy);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 2. Προεπισκόπηση γραμμής κατά το σύρσιμο
+            if (state.isDragging && state.pointerPos && state.nextTargetIndex > 0 && !state.isCompleted) {
+                const lastNode = nodes[state.nextTargetIndex - 1];
+                const { cx, cy } = getNodeCanvasCoords(lastNode);
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([6, 6]);
+                ctx.strokeStyle = '#818cf8';
+                ctx.lineWidth = Math.max(2.5, r * 0.12);
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(state.pointerPos.x, state.pointerPos.y);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 3. Σχεδίαση κύκλων & ετικετών
+            nodes.forEach((node, idx) => {
+                const { cx, cy } = getNodeCanvasCoords(node);
+                const isDone = idx < state.nextTargetIndex;
+                const isStartHint = idx === 0 && state.nextTargetIndex === 0;
+                const isWrong = idx === state.lastWrongNodeIdx;
+
+                ctx.save();
+
+                // Εξωτερικός φωτοστέφανος για τον κύκλο 1 (ΑΡΧΗ) πριν ξεκινήσει
+                if (isStartHint) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(79, 70, 229, 0.14)';
+                    ctx.fill();
+                }
+
+                // Σώμα κύκλου
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+
+                if (isWrong) {
+                    ctx.fillStyle = '#fee2e2';
+                    ctx.strokeStyle = '#dc2626';
+                    ctx.lineWidth = 3.5;
+                } else if (isDone) {
+                    ctx.fillStyle = '#4f46e5';
+                    ctx.strokeStyle = '#3730a3';
+                    ctx.lineWidth = 2.5;
+                } else if (isStartHint) {
+                    ctx.fillStyle = '#eef2ff';
+                    ctx.strokeStyle = '#4f46e5';
+                    ctx.lineWidth = 3;
+                } else {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 2.4;
+                }
+
+                ctx.fill();
+                ctx.stroke();
+
+                // Κείμενο μέσα στον κύκλο
+                ctx.fillStyle = isWrong ? '#991b1b' : (isDone ? '#ffffff' : '#0f172a');
+                const fontSize = Math.max(14, Math.round(r * 0.78));
+                ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(node.label, cx, cy + 1);
+
+                // Ετικέτα ΑΡΧΗ / ΤΕΛΟΣ
+                if (node.tag) {
+                    const tagFontSize = Math.max(10, Math.round(r * 0.44));
+                    ctx.font = `800 ${tagFontSize}px Inter, sans-serif`;
+                    const tagY = node.y < 0.22 ? cy + r + tagFontSize + 3 : cy - r - 6;
+                    ctx.fillStyle = node.tag === 'ΑΡΧΗ' ? '#047857' : '#4338ca';
+                    ctx.fillText(node.tag, cx, tagY);
+                }
+
+                ctx.restore();
+            });
+        }
+
+        /**
+         * ΕΛΕΓΧΟΣ ΑΛΛΗΛΕΠΙΔΡΑΣΗΣ (ΚΛΙΚ / ΑΦΗ / ΣΥΡΣΙΜΟ)
+         */
+        function getCanvasPointerPos(evt) {
+            const rect = dom.canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function findNodeAt(pos) {
+            const stage = STAGES[state.currentStageIdx];
+            const hitRadius = state.nodeRadius * 1.25; // Ελαφρώς μεγαλύτερο hit-box για ευκολία σε κινητά
+            for (let i = 0; i < stage.nodes.length; i++) {
+                const { cx, cy } = getNodeCanvasCoords(stage.nodes[i]);
+                const dist = Math.hypot(pos.x - cx, pos.y - cy);
+                if (dist <= hitRadius) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        function handleNodeSelection(nodeIdx) {
+            if (nodeIdx === -1 || state.isCompleted || state.isBlockedByModal) return;
+
+            const stage = STAGES[state.currentStageIdx];
+            const expectedIdx = state.nextTargetIndex;
+
+            // Αν πάτησε ήδη συνδεδεμένο κύκλο, αγνοείται
+            if (nodeIdx < expectedIdx) return;
+
+            // Σωστή επιλογή!
+            if (nodeIdx === expectedIdx) {
+                if (expectedIdx === 0) {
+                    startTimer();
+                }
+
+                state.nextTargetIndex++;
+                state.lastWrongNodeIdx = -1;
+                playFeedbackSound('step');
+                drawBoard();
+
+                // Έλεγχος ολοκλήρωσης σταδίου
+                if (state.nextTargetIndex >= stage.nodes.length) {
+                    completeCurrentStage();
+                }
+                return;
+            }
+
+            // Λάθος επιλογή!
+            triggerWrongNodeError(nodeIdx, expectedIdx);
+        }
+
+        function triggerWrongNodeError(clickedIdx, expectedIdx) {
+            const stage = STAGES[state.currentStageIdx];
+            const clickedNode = stage.nodes[clickedIdx];
+            const expectedNode = stage.nodes[expectedIdx];
+            const prevNode = expectedIdx > 0 ? stage.nodes[expectedIdx - 1] : null;
+
+            state.errors++;
+            dom.errorCountDisplay.textContent = String(state.errors);
+            state.lastWrongNodeIdx = clickedIdx;
+            state.isDragging = false;
+            state.pointerPos = null;
+            playFeedbackSound('error');
+            drawBoard();
+
+            if (state.wrongFlashTimeout) clearTimeout(state.wrongFlashTimeout);
+            state.wrongFlashTimeout = setTimeout(() => {
+                state.lastWrongNodeIdx = -1;
+                drawBoard();
+            }, 900);
+
+            // Διαμόρφωση παιδαγωγικής επεξήγησης λάθους
+            let explanation = '';
+            if (expectedIdx === 0) {
+                explanation = `Επιλέξατε τον κύκλο «${clickedNode.label}», αλλά πρέπει πρώτα να ξεκινήσετε από τον κύκλο «1» (ΑΡΧΗ).`;
+            } else if (stage.type === 'A') {
+                explanation = `Επιλέξατε τον αριθμό «${clickedNode.label}». Μετά το «${prevNode.label}» ακολουθεί ο αριθμός «${expectedNode.label}».`;
+            } else {
+                const expectedKind = isNaN(Number(expectedNode.label)) ? 'το γράμμα' : 'τον αριθμό';
+                explanation = `Επιλέξατε «${clickedNode.label}». Επειδή εναλλάσσουμε αριθμούς και γράμματα, μετά το «${prevNode.label}» ακολουθεί ${expectedKind} «${expectedNode.label}».`;
+            }
+
+            dom.errorModalExplanation.textContent = explanation;
+            dom.errorModalReminder.textContent = stage.reminder;
+
+            if (stage.isPractice) {
+                dom.errorTimerStatusBadge.textContent = '📝 Στάδιο Εξάσκησης';
+                dom.errorTimerStatusBadge.className = 'inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full mt-1';
+            } else {
+                dom.errorTimerStatusBadge.textContent = '⏱ Ο χρόνος συνεχίζει να μετράει';
+                dom.errorTimerStatusBadge.className = 'inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full mt-1';
+            }
+
+            state.isBlockedByModal = true;
+            dom.errorModal.classList.remove('hidden');
+        }
+
+        /**
+         * ΟΛΟΚΛΗΡΩΣΗ ΣΤΑΔΙΟΥ & ΜΕΤΑΒΑΣΗ ΣΤΟ ΕΠΟΜΕΝΟ
+         */
+        function completeCurrentStage() {
+            stopTimer();
+            state.isCompleted = true;
+            state.isDragging = false;
+            state.pointerPos = null;
+            setStatusBadge('done');
+            playFeedbackSound('complete');
+            drawBoard();
+
+            const stage = STAGES[state.currentStageIdx];
+            const finalTime = Number(state.elapsedSeconds.toFixed(1));
+            const finalErrors = state.errors;
+
+            // Αποθήκευση αποτελεσμάτων
+            if (stage.id === 'partA_practice') {
+                window.tmtResults.partA_practice = {
+                    time: finalTime,
+                    errors: finalErrors,
+                    attempts: state.practiceAttemptsUsed
+                };
+            } else if (stage.id === 'partA_full') {
+                window.tmtResults.partA_full = { time: finalTime, errors: finalErrors };
+            } else if (stage.id === 'partB_practice') {
+                window.tmtResults.partB_practice = {
+                    time: finalTime,
+                    errors: finalErrors,
+                    attempts: state.practiceAttemptsUsed
+                };
+            } else if (stage.id === 'partB_full') {
+                window.tmtResults.partB_full = { time: finalTime, errors: finalErrors };
+            }
+
+            // Αν ολοκληρώθηκε το τελευταίο στάδιο (Βήμα 4 από 4) -> Τελικό Modal & Αυτόματη Αποστολή
+            if (state.currentStageIdx === STAGES.length - 1) {
+                showFinalSummaryModal();
+                return;
+            }
+
+            // Εμφάνιση ενδιάμεσου Modal ολοκλήρωσης
+            dom.stageCompleteSubtitle.textContent = stage.headerTitle;
+            state.isBlockedByModal = true;
+
+            if (stage.isPractice) {
+                dom.stageCompleteHeading.textContent = 'Ολοκληρώθηκε η Εξάσκηση!';
+                dom.stageCompleteStatsGrid.classList.add('hidden');
+                dom.practiceCompleteNote.classList.remove('hidden');
+                dom.practiceModalCount.textContent = `${state.practiceAttemptsUsed}/${stage.maxPracticeAttempts}`;
+
+                if (state.practiceAttemptsUsed < stage.maxPracticeAttempts) {
+                    dom.btnRepeatPractice.classList.remove('hidden');
+                } else {
+                    dom.btnRepeatPractice.classList.add('hidden');
+                }
+                dom.btnNextStage.textContent = 'Συνέχεια στην Κύρια Δοκιμασία →';
+            } else {
+                dom.stageCompleteHeading.textContent = 'Το Μέρος Α Ολοκληρώθηκε!';
+                dom.stageCompleteStatsGrid.classList.remove('hidden');
+                dom.practiceCompleteNote.classList.add('hidden');
+                dom.btnRepeatPractice.classList.add('hidden');
+                dom.stageCompleteTime.textContent = finalTime.toFixed(1);
+                dom.stageCompleteErrors.textContent = String(finalErrors);
+                dom.btnNextStage.textContent = 'Μετάβαση στο Μέρος Β →';
+            }
+
+            dom.stageCompleteModal.classList.remove('hidden');
+        }
+
+        function showFinalSummaryModal() {
+            const r = window.tmtResults;
+            dom.finalSummaryTable.innerHTML = `
+                <tr>
+                    <td class="py-3 px-4 font-bold text-slate-900">Μέρος Α (Αριθμοί 1–25)</td>
+                    <td class="py-3 px-4 text-right font-mono font-extrabold text-indigo-700">${r.partA_full.time.toFixed(1)}</td>
+                    <td class="py-3 px-4 text-right font-mono font-bold">${r.partA_full.errors}</td>
+                </tr>
+                <tr>
+                    <td class="py-3 px-4 font-bold text-slate-900">Μέρος Β (Αριθμοί & Γράμματα 1–13 / Α–Μ)</td>
+                    <td class="py-3 px-4 text-right font-mono font-extrabold text-indigo-700">${r.partB_full.time.toFixed(1)}</td>
+                    <td class="py-3 px-4 text-right font-mono font-bold">${r.partB_full.errors}</td>
+                </tr>
+            `;
+
+            // Ενημέρωση και της 4ης μπάρας προόδου σε πράσινο
+            const bar3 = document.getElementById('prog-bar-3');
+            if (bar3) bar3.className = 'h-1.5 rounded-full bg-emerald-500 transition-all';
+
+            state.isBlockedByModal = true;
+            dom.finalCompleteModal.classList.remove('hidden');
+
+            // Αυτόματη αποστολή των αποτελεσμάτων στο Google Apps Script
+            submitResultsToGoogleForm();
+        }
+
         /**
          * ΑΥΤΟΜΑΤΗ ΥΠΟΒΟΛΗ ΑΠΟΤΕΛΕΣΜΑΤΩΝ ΣΤΟ GOOGLE APPS SCRIPT (Direct JSON POST)
          */
@@ -375,6 +1071,130 @@
         }
 
         /**
-         * ΗΧΗΤΙΚΑ ΕΦΕ (Tone.js)
+         * ΣΥΝΔΕΣΗ EVENT LISTENERS (ΚΟΥΜΠΙΑ, ΠΟΝΤΙΚΙ, ΑΦΗ, RESIZE)
          */
-// ... existing code ... -->
+        dom.btnStartStage.addEventListener('click', () => {
+            closeInstructionsModal();
+        });
+
+        dom.btnShowInstructions.addEventListener('click', () => {
+            if (!state.isCompleted) {
+                openInstructionsModal();
+            }
+        });
+
+        dom.btnResumeAfterError.addEventListener('click', () => {
+            dom.errorModal.classList.add('hidden');
+            state.isBlockedByModal = false;
+            drawBoard();
+        });
+
+        dom.btnRepeatPractice.addEventListener('click', () => {
+            dom.stageCompleteModal.classList.add('hidden');
+            state.practiceAttemptsUsed++;
+            loadStage(state.currentStageIdx, false);
+        });
+
+        dom.btnNextStage.addEventListener('click', () => {
+            dom.stageCompleteModal.classList.add('hidden');
+            state.practiceAttemptsUsed = 1;
+            const nextIdx = state.currentStageIdx + 1;
+            if (nextIdx < STAGES.length) {
+                loadStage(nextIdx, true);
+            }
+        });
+
+        dom.btnExitApp.addEventListener('click', () => {
+            dom.finalCompleteModal.classList.add('hidden');
+            dom.exitScreen.classList.remove('hidden');
+        });
+
+        // Αλληλεπίδραση στον καμβά (Ποντίκι)
+        dom.canvas.addEventListener('mousedown', (e) => {
+            if (state.isBlockedByModal || state.isCompleted) return;
+            const pos = getCanvasPointerPos(e);
+            state.isDragging = true;
+            state.pointerPos = pos;
+            const idx = findNodeAt(pos);
+            handleNodeSelection(idx);
+        });
+
+        dom.canvas.addEventListener('mousemove', (e) => {
+            if (!state.isDragging || state.isBlockedByModal || state.isCompleted) return;
+            const pos = getCanvasPointerPos(e);
+            state.pointerPos = pos;
+            const idx = findNodeAt(pos);
+            if (idx === state.nextTargetIndex) {
+                handleNodeSelection(idx);
+            } else {
+                drawBoard();
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (state.isDragging) {
+                state.isDragging = false;
+                state.pointerPos = null;
+                drawBoard();
+            }
+        });
+
+        // Αλληλεπίδραση στον καμβά (Οθόνη Αφής / Κινητά / Tablet)
+        dom.canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (state.isBlockedByModal || state.isCompleted) return;
+            const pos = getCanvasPointerPos(e);
+            state.isDragging = true;
+            state.pointerPos = pos;
+            const idx = findNodeAt(pos);
+            handleNodeSelection(idx);
+        }, { passive: false });
+
+        dom.canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (!state.isDragging || state.isBlockedByModal || state.isCompleted) return;
+            const pos = getCanvasPointerPos(e);
+            state.pointerPos = pos;
+            const idx = findNodeAt(pos);
+            if (idx === state.nextTargetIndex) {
+                handleNodeSelection(idx);
+            } else {
+                drawBoard();
+            }
+        }, { passive: false });
+
+        dom.canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            if (state.isDragging) {
+                state.isDragging = false;
+                state.pointerPos = null;
+                drawBoard();
+            }
+        }, { passive: false });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+
+        /**
+         * ΑΡΧΙΚΟΠΟΙΗΣΗ & ΠΑΡΑΜΕΤΡΟΙ URL
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            let pid = params.get('pid') || params.get('id') || '';
+
+            if (!pid.trim()) {
+                const randomNum = Math.floor(100000 + Math.random() * 900000);
+                pid = 'TMT-' + randomNum;
+            }
+
+            window.tmtResults.participantId = pid.trim();
+            dom.participantIdText.textContent = pid.trim();
+            dom.participantBadge.classList.remove('hidden');
+            dom.participantBadge.classList.add('inline-flex');
+
+            loadStage(0, true);
+        });
+    </script>
+</body>
+</html>
